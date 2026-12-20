@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Install Beonux OS
+GenericName=System Installer
+Comment=Install Beonux OS to your computer using Calamares
+Exec=/usr/bin/beonux-calamares-launch
+Icon=beonux-ctl
+Terminal=false
+Categories=System;Settings;
+Keywords=install;calamares;beonux;setup;disk;
