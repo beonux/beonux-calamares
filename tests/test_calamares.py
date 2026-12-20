@@ -13,7 +13,9 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 class TestBeonuxCalamares(unittest.TestCase):
+    """Class `TestBeonuxCalamares`."""
     def test_validator_passes(self) -> None:
+        """Function `test_validator_passes`."""
         res = subprocess.run(
             ["python3", str(ROOT / "scripts/check-calamares.py")],
             cwd=str(ROOT),
@@ -24,6 +26,7 @@ class TestBeonuxCalamares(unittest.TestCase):
         self.assertIn("[check-calamares] OK:", res.stdout)
 
     def test_hwdetect_apple_macbook_air_2019_t2(self) -> None:
+        """Function `test_hwdetect_apple_macbook_air_2019_t2`."""
         with tempfile.TemporaryDirectory() as tmp:
             t = Path(tmp)
             cpu = t / "cpuinfo"
@@ -58,6 +61,7 @@ class TestBeonuxCalamares(unittest.TestCase):
             self.assertIn("apple-bce", t2_mod)
 
     def test_hwdetect_amd_zen4_geekom_a9(self) -> None:
+        """Function `test_hwdetect_amd_zen4_geekom_a9`."""
         with tempfile.TemporaryDirectory() as tmp:
             t = Path(tmp)
             cpu = t / "cpuinfo"

@@ -43,3 +43,11 @@ verify-install:
 		test -x "$$stage/usr/libexec/beonux-calamares/beonux-calamares-hwdetect.sh" && \
 		test -x "$$stage/usr/bin/beonux-calamares-launch" && \
 		echo "[verify-install] Staged Calamares installation verified."
+
+.PHONY: bench
+bench:
+	@bash scripts/bench.sh
+
+.PHONY: coverage
+coverage:
+	@bash scripts/coverage.sh

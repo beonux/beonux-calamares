@@ -23,11 +23,13 @@ BUILTIN_NO_CONF = {
 
 
 def fail(msg: str) -> None:
+    """Function `fail`."""
     print(f"[check-calamares] ERROR: {msg}", file=sys.stderr)
     raise SystemExit(1)
 
 
 def check_yaml_syntax(path: Path) -> str:
+    """Function `check_yaml_syntax`."""
     text = path.read_text(encoding="utf-8")
     if "\t" in text:
         fail(f"Tab character found in YAML file {path.relative_to(ROOT)}")
@@ -46,6 +48,7 @@ def check_yaml_syntax(path: Path) -> str:
 
 
 def check_settings_and_modules() -> int:
+    """Function `check_settings_and_modules`."""
     settings_path = ROOT / "etc/calamares/settings.conf"
     text = check_yaml_syntax(settings_path)
     if "branding: beonux" not in text:
@@ -117,6 +120,7 @@ def check_settings_and_modules() -> int:
 
 
 def check_branding() -> None:
+    """Function `check_branding`."""
     bdir = ROOT / "branding/beonux"
     desc_text = check_yaml_syntax(bdir / "branding.desc")
     for asset_key in ("productLogo", "productIcon", "productWelcome", "slideshow"):
@@ -138,6 +142,7 @@ def check_branding() -> None:
 
 
 def check_desktop() -> None:
+    """Function `check_desktop`."""
     desk = ROOT / "usr/share/applications/beonux-calamares.desktop"
     parser = configparser.ConfigParser(interpolation=None)
     parser.read(desk, encoding="utf-8")
@@ -149,6 +154,7 @@ def check_desktop() -> None:
 
 
 def main() -> int:
+    """Function `main`."""
     n_mods = check_settings_and_modules()
     check_branding()
     check_desktop()
