@@ -1,0 +1,99 @@
+# SPDX-License-Identifier: MIT
+"""Unit tests for beonux-calamares configuration and hardware detection."""
+
+from __future__ import annotations
+
+import os
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+class TestBeonuxCalamares(unittest.TestCase):
+    """Class `TestBeonuxCalamares`."""
+    def test_validator_passes(self) -> None:
+        """Function `test_validator_passes`."""
+        res = subprocess.run(
+            ["python3", str(ROOT / "scripts/check-calamares.py")],
+            cwd=str(ROOT),
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        self.assertIn("[check-calamares] OK:", res.stdout)
+
+    def test_hwdetect_apple_macbook_air_2019_t2(self) -> None:
+        """Function `test_hwdetect_apple_macbook_air_2019_t2`."""
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            cpu = t / "cpuinfo"
+            vendor = t / "sys_vendor"
+            product = t / "product_name"
+            target = t / "target"
+            target.mkdir()
+
+            cpu.write_text("vendor_id\t: GenuineIntel\nflags\t\t: avx2 bmi2 fma\n", encoding="utf-8")
+            vendor.write_text("Apple Inc.\n", encoding="utf-8")
+            product.write_text("MacBookAir8,2\n", encoding="utf-8")
+
+            env = {
+                **os.environ,
+                "BEONUX_CPUINFO_FILE": str(cpu),
+                "BEONUX_DMI_VENDOR_FILE": str(vendor),
+                "BEONUX_DMI_PRODUCT_FILE": str(product),
+            }
+            res = subprocess.run(
+                ["bash", str(ROOT / "scripts/beonux-calamares-hwdetect.sh"), str(target)],
+                env=env,
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            self.assertIn("tier=x86-64-v3", res.stdout)
+            self.assertIn("apple_t2=true", res.stdout)
+            hw_conf = (target / "etc/beonux/hardware.conf").read_text(encoding="utf-8")
+            self.assertIn('BEONUX_CPU_TIER="x86-64-v3"', hw_conf)
+            self.assertIn('BEONUX_APPLE_T2="true"', hw_conf)
+            t2_mod = (target / "etc/modules-load.d/beonux-apple-t2.conf").read_text(encoding="utf-8")
+            self.assertIn("apple-bce", t2_mod)
+
+    def test_hwdetect_amd_zen4_geekom_a9(self) -> None:
+        """Function `test_hwdetect_amd_zen4_geekom_a9`."""
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            cpu = t / "cpuinfo"
+            vendor = t / "sys_vendor"
+            product = t / "product_name"
+            target = t / "target"
+            target.mkdir()
+
+            cpu.write_text(
+                "vendor_id\t: AuthenticAMD\nflags\t\t: avx2 avx512f avx512vl avx512bw\n",
+                encoding="utf-8",
+            )
+            vendor.write_text("GEEKOM\n", encoding="utf-8")
+            product.write_text("A9 Max\n", encoding="utf-8")
+
+            env = {
+                **os.environ,
+                "BEONUX_CPUINFO_FILE": str(cpu),
+                "BEONUX_DMI_VENDOR_FILE": str(vendor),
+                "BEONUX_DMI_PRODUCT_FILE": str(product),
+            }
+            res = subprocess.run(
+                ["bash", str(ROOT / "scripts/beonux-calamares-hwdetect.sh"), str(target)],
+                env=env,
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            self.assertIn("tier=znver4", res.stdout)
+            self.assertIn("apple_t2=false", res.stdout)
+            self.assertFalse((target / "etc/modules-load.d/beonux-apple-t2.conf").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

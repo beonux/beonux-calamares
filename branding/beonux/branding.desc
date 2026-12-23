@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: MIT
+---
+componentName: beonux
+
+welcomeStyleCalamares: true
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 1024px,640px
+windowPlacement: center
+
+sidebar: widget
+navigation: widget
+
+strings:
+  productName: Beonux OS
+  shortProductName: Beonux
+  version: 0.0.1
+  shortVersion: 0.0.1
+  versionedName: Beonux OS 0.0.1
+  shortVersionedName: Beonux 0.0.1
+  bootloaderEntryName: Beonux OS
+  productUrl: https://beonux.com
+  supportUrl: https://wiki.beonux.com
+  knownIssuesUrl: https://github.com/beonux/beonux-src/issues
+  releaseNotesUrl: https://wiki.beonux.com/changelog/
+
+images:
+  productLogo: "logo.svg"
+  productIcon: "logo.svg"
+  productWelcome: "welcome-dusk.png"
+
+slideshow: "show.qml"
+slideshowAPI: 2
+
+style:
+  SidebarBackground: "#0d0d18"
+  SidebarText: "#a4a6be"
+  SidebarTextCurrent: "#f3f4f8"
+  SidebarBackgroundCurrent: "#161626"

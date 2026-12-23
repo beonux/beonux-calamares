@@ -1,0 +1,202 @@
+<!-- SPDX-License-Identifier: MIT -->
+
+<p align="center">
+  <img src="https://cloudcdn.pro/beonux-icons/v1/logos/beonux-icons.svg" alt="Beonux b logo" width="128" />
+</p>
+
+<h1 align="center">beonux-calamares</h1>
+
+<p align="center">
+  A heavily optimized Beonux customization of the Calamares graphical installer with automatic CPU-tier detection, Apple T2 support, Btrfs AI subvolumes, and Dusk branding.
+</p>
+
+<p align="center">
+  <a href="https://github.com/beonux/beonux-calamares/actions"><img src="https://img.shields.io/github/actions/workflow/status/beonux/beonux-calamares/ci.yml?event=pull_request&amp;style=for-the-badge&amp;logo=github" alt="Build" height="28" /></a>
+  <a href="https://github.com/beonux/beonux-calamares/tree/feat/v0.0.1"><img src="https://img.shields.io/badge/source-v0.0.1-fc8d62?style=for-the-badge&amp;logo=github" alt="Source v0.0.1" height="28" /></a>
+  <a href="DEVELOPMENT.md"><img src="https://img.shields.io/badge/docs-guide-4349C8?style=for-the-badge&amp;labelColor=555555&amp;logo=readthedocs" alt="Docs" height="28" /></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/beonux/beonux-calamares"><img src="https://img.shields.io/ossf-scorecard/github.com/beonux/beonux-calamares?style=for-the-badge&amp;label=OpenSSF%20Scorecard&amp;logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge" alt="License: MIT" height="28" /></a>
+  <a href="#requirements"><img src="https://img.shields.io/badge/Calamares-4349C8.svg?style=for-the-badge&amp;logo=linux" alt="Calamares" height="28" /></a>
+</p>
+
+<p align="center">
+  <img src="https://cloudcdn.pro/beonux-shell/v1/images/demo-0.0.1.gif" alt="Beonux OS desktop preview installed by beonux-calamares." width="100%" />
+</p>
+
+---
+
+## Contents
+
+**Getting started**
+
+- [Install](#install)
+- [Requirements](#requirements)
+- [Quick Start](#quick-start)
+
+**The beonux-calamares ecosystem**
+
+- [The beonux-calamares ecosystem](#the-beonux-calamares-ecosystem)
+
+**Installer reference**
+
+- [Capabilities at a glance](#capabilities-at-a-glance)
+- [Ecosystem comparison](#ecosystem-comparison)
+- [Benchmarks](#benchmarks)
+- [Features](#features)
+- [Configuration](#configuration)
+- [Examples](#examples)
+
+**Operational**
+
+- [When not to use beonux-calamares](#when-not-to-use-beonux-calamares)
+- [Development](#development)
+- [Security](#security)
+- [Documentation](#documentation)
+- [Stability guarantees](#stability-guarantees)
+- [License](#license)
+
+---
+
+## Install
+
+`beonux-calamares` is bundled into the Beonux Live ISO ([beonux-iso](https://github.com/beonux/beonux-iso)). To stage or package it locally:
+
+```sh
+git clone --branch feat/v0.0.1 https://github.com/beonux/beonux-calamares.git
+cd beonux-calamares
+make test
+```
+
+---
+
+## Requirements
+
+Target machine minimums enforced by [welcome.conf](etc/calamares/modules/welcome.conf): **3 GB RAM** (8 GB recommended), **30 GB storage** (50 GB SSD/NVMe recommended), and an active internet connection for online package installation. Runtime on the Live ISO requires `calamares`, `bash`, and `polkit`.
+
+---
+
+## Quick Start
+
+```sh
+make test
+stage=$(mktemp -d)
+make install DESTDIR="$stage"
+ls "$stage/etc/calamares/modules"
+```
+
+---
+
+## The beonux-calamares ecosystem
+
+| Component | Purpose | Use case |
+| :--- | :--- | :--- |
+| [beonux-calamares](https://github.com/beonux/beonux-calamares/tree/feat/v0.0.1) | Graphical installer | Guided Wayland installation from the Live ISO |
+| [beonux-iso](https://github.com/beonux/beonux-iso/tree/feat/v0.0.1) | Live install media | Boots non-destructively and launches `beonux-calamares` |
+| [beonux-settings](https://github.com/beonux/beonux-settings/tree/feat/v0.0.1) | Installed defaults | Ships Niri, Beonux Shell, sysctl, udev, and offline AI configs |
+
+---
+
+## Capabilities at a glance
+
+| Area | Capability | Status |
+| :--- | :--- | :--- |
+| Single-Desktop Focus | Streamlined Niri + Beonux Shell flow without multi-DE clutter | Included |
+| CPU & Apple T2 Detection | Auto-selects `znver4` vs `x86-64-v3` and Apple T2 `apple-bce` modules | Tested |
+| Btrfs & AI Subvolumes | `@`, `@home`, `@var`, `@ai_models` (`nodatacow`), `zstd:1`, LUKS2 | Included |
+| Dusk Branding | Canonical plain `b` mark, Dusk QSS stylesheet, 4-slide QML tour | Included |
+
+---
+
+## Ecosystem comparison
+
+| Installer | Desktop choices | Storage layout | Hardware detection |
+| :--- | :---: | :---: | :---: |
+| `beonux-calamares` | Beonux Desktop (Niri + Beonux Shell) | Btrfs `zstd:1` + `@ai_models` + 2 GiB ESP | `x86-64-v3` / `znver4` + Apple T2 |
+| `beonux-install` (CLI) | Pre-built EROFS + dm-verity disk images | Atomic A/B image writer | `x86-64-v3` / `znver4` + Apple T2 |
+
+See [the comparison](docs/COMPARISON.md) for guidance.
+
+---
+
+## Benchmarks
+
+| Scenario | Result | Environment |
+| :--- | ---: | :--- |
+| Hardware detection check | < 20 ms | `beonux-calamares-hwdetect.sh` unit test |
+
+See [verification notes](docs/BENCHMARKS.md).
+
+---
+
+## Features
+
+### Built for one desktop, tuned for your CPU
+
+Modeled on `CachyOS/cachyos-calamares` but focused solely on Beonux Desktop (Niri + Beonux Shell), the installer skips redundant desktop-environment selection screens and immediately configures the right microarchitecture (`znver4` on AMD Zen 4/5 or `x86-64-v3` on universal & Apple Intel T2 hardware).
+
+### Btrfs snapshots without touching multi-GB AI models
+
+[mount.conf](etc/calamares/modules/mount.conf) provisions `@`, `@home`, `@var`, `@log`, `@cache` with `noatime,compress=zstd:1,space_cache=v2,discard=async`, plus a dedicated `@ai_models` subvolume at `/var/lib/ai-models` (`nodatacow,noatime`) so local `llama.cpp` GGUF weights stay fast and isolated from OS snapshots.
+
+### Zero listening ports from first boot
+
+[services-systemd.conf](etc/calamares/modules/services-systemd.conf) enables `nftables`, `ntpd-rs`, `greetd`, `iwd`, `beonux-health`, and `systemd-sysext` while keeping `sshd` disabled and locking the `root` account in [beonux-calamares-finalize.sh](scripts/beonux-calamares-finalize.sh).
+
+---
+
+## Configuration
+
+Inspect [settings.conf](etc/calamares/settings.conf) for the full module pipeline, [pacstrap.conf](etc/calamares/modules/pacstrap.conf) for the installed package set, and [branding.desc](branding/beonux/branding.desc) for Dusk visual tokens.
+
+---
+
+## Examples
+
+Run hardware detection locally without touching any disk:
+
+```sh
+BEONUX_DETECT_ONLY=1 ./scripts/beonux-calamares-hwdetect.sh
+```
+
+---
+
+## When not to use beonux-calamares
+
+If you want to flash a pre-built immutable EROFS + `dm-verity` image directly from a headless terminal, use `beonux-install` from [beonux-iso](https://github.com/beonux/beonux-iso).
+
+---
+
+## Development
+
+```sh
+make test
+```
+
+`make test` validates YAML configs, verifies every module referenced in `settings.conf`, checks QML/QSS balance, runs [tests/test_calamares.py](tests/test_calamares.py) (mocking Apple MacBook Air 2019 T2 and AMD Zen 4 hardware), and verifies a staged `DESTDIR` installation.
+
+---
+
+## Security
+
+Calamares runs with `pkexec` privileges during live installation only. Report security vulnerabilities privately via [SECURITY.md](SECURITY.md).
+
+---
+
+## Documentation
+
+- [Master sequence](etc/calamares/settings.conf)
+- [Btrfs & AI subvolumes](etc/calamares/modules/mount.conf)
+- [Hardware detector](scripts/beonux-calamares-hwdetect.sh)
+- [Beonux Wiki](https://wiki.beonux.com)
+
+---
+
+## Stability guarantees
+
+Configuration schemas target Calamares 3.3+ on Arch/CachyOS live media.
+
+---
+
+## License
+
+MIT — see [LICENSE](LICENSE). Inspired by [CachyOS-Calamares](https://github.com/CachyOS/cachyos-calamares).

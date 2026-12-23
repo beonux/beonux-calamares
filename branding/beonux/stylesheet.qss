@@ -1,0 +1,87 @@
+/* SPDX-License-Identifier: MIT
+ * Beonux Dusk Qt stylesheet for Calamares
+ * Matches the canonical Beonux Dusk surface (#0d0d18 / #161626) and indigo accent (#4349c8 / #9ca2ff).
+ */
+
+QWidget {
+    background-color: #0d0d18;
+    color: #f3f4f8;
+    font-family: "Inter", "Cantarell", sans-serif;
+    font-size: 13px;
+}
+
+#sidebarApp, #sidebarMenuApp {
+    background-color: #0d0d18;
+    border-right: 1px solid #2a2b40;
+}
+
+#mainText {
+    color: #d9dbe8;
+    font-size: 14px;
+}
+
+QPushButton {
+    background-color: #161626;
+    color: #f3f4f8;
+    border: 1px solid #2a2b40;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-weight: 500;
+}
+
+QPushButton:hover {
+    background-color: #1e1f33;
+    border-color: #9ca2ff;
+}
+
+QPushButton:default, #view-button-next {
+    background-color: #4349c8;
+    border-color: #4349c8;
+    color: #ffffff;
+}
+
+QPushButton:default:hover, #view-button-next:hover {
+    background-color: #5359dc;
+    border-color: #9ca2ff;
+}
+
+QPushButton:disabled {
+    background-color: #121222;
+    color: #656888;
+    border-color: #1e1f33;
+}
+
+QLineEdit, QComboBox, QSpinBox, QTreeView, QListView {
+    background-color: #161626;
+    color: #f3f4f8;
+    border: 1px solid #2a2b40;
+    border-radius: 6px;
+    padding: 6px 10px;
+}
+
+QLineEdit:focus, QComboBox:focus {
+    border-color: #9ca2ff;
+}
+
+QProgressBar {
+    background-color: #1e1f33;
+    border: none;
+    border-radius: 3px;
+    height: 6px;
+    text-align: center;
+}
+
+QProgressBar::chunk {
+    background-color: #9ca2ff;
+    border-radius: 3px;
+}
+
+QScrollBar:vertical {
+    background: #0d0d18;
+    width: 8px;
+}
+
+QScrollBar::handle:vertical {
+    background: #2a2b40;
+    border-radius: 4px;
+}

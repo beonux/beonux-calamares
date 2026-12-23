@@ -1,0 +1,6 @@
+name = "beonuxcalamaresproofs"
+version = "0.0.1"
+defaultTargets = ["BeonuxCalamaresProofs"]
+
+[[lean_lib]]
+name = "BeonuxCalamaresProofs"
