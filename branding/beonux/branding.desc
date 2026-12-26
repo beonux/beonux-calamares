@@ -16,7 +16,7 @@ strings:
   shortProductName: Beonux
   version: 0.0.1
   shortVersion: 0.0.1
-  versionedName: Beonux OS 0.0.1
+  versionedName: Beonux OS 0.0.1 (Prodigy)
   shortVersionedName: Beonux 0.0.1
   bootloaderEntryName: Beonux OS
   productUrl: https://beonux.com

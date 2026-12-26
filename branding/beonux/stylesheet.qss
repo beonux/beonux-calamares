@@ -6,7 +6,7 @@
 QWidget {
     background-color: #0d0d18;
     color: #f3f4f8;
-    font-family: "Inter", "Cantarell", sans-serif;
+    font-family: "Beonux Sans", sans-serif;
     font-size: 13px;
 }
 
