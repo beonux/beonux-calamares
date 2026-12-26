@@ -90,7 +90,7 @@ Presentation {
                 spacing: 16
                 width: parent.width * 0.78
                 Text {
-                    text: "Offline Local AI & Multi-Agent Terminal"
+                    text: "Offline Local AI"
                     color: "#f3f4f8"
                     font.pixelSize: 24
                     font.bold: true
@@ -98,7 +98,7 @@ Presentation {
                     width: parent.width
                 }
                 Text {
-                    text: "Press Super + Space for BeonuxAI and SQLite FTS5 system search, Shift + Tab for inline command suggestions, and Claude Squad to orchestrate parallel coding agents in isolated git worktrees."
+                    text: "Press Super + Space for BeonuxAI and SQLite FTS5 system search, and Shift + Tab for inline command suggestions."
                     color: "#a4a6be"
                     font.pixelSize: 15
                     wrapMode: Text.WordWrap
