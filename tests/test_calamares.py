@@ -14,8 +14,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 class TestBeonuxCalamares(unittest.TestCase):
     """Class `TestBeonuxCalamares`."""
-    def test_validator_passes(self) -> None:
-        """Function `test_validator_passes`."""
+    def test_the_installer_files_pass_their_check(self) -> None:
+        """Function `test_the_installer_files_pass_their_check`."""
         res = subprocess.run(
             ["python3", str(ROOT / "scripts/check-calamares.py")],
             cwd=str(ROOT),
@@ -25,8 +25,8 @@ class TestBeonuxCalamares(unittest.TestCase):
         )
         self.assertIn("[check-calamares] OK:", res.stdout)
 
-    def test_hwdetect_apple_macbook_air_2019_t2(self) -> None:
-        """Function `test_hwdetect_apple_macbook_air_2019_t2`."""
+    def test_a_macbook_air_of_2019_is_recognised(self) -> None:
+        """Function `test_a_macbook_air_of_2019_is_recognised`."""
         with tempfile.TemporaryDirectory() as tmp:
             t = Path(tmp)
             cpu = t / "cpuinfo"
@@ -60,8 +60,8 @@ class TestBeonuxCalamares(unittest.TestCase):
             t2_mod = (target / "etc/modules-load.d/beonux-apple-t2.conf").read_text(encoding="utf-8")
             self.assertIn("apple-bce", t2_mod)
 
-    def test_hwdetect_amd_zen4_geekom_a9(self) -> None:
-        """Function `test_hwdetect_amd_zen4_geekom_a9`."""
+    def test_a_geekom_a9_is_recognised(self) -> None:
+        """Function `test_a_geekom_a9_is_recognised`."""
         with tempfile.TemporaryDirectory() as tmp:
             t = Path(tmp)
             cpu = t / "cpuinfo"
