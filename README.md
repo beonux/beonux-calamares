@@ -126,7 +126,7 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
 | Area | Capability | Status |
 | :--- | :--- | :--- |
 | Single-Desktop Focus | Streamlined Niri + Beonux Shell flow without multi-DE clutter | Included |
-| CPU & Apple T2 Detection | Auto-selects `znver4` vs `x86-64-v3` and Apple T2 `apple-bce` modules | Tested |
+| CPU & Apple T2 Detection | Auto-selects `znver4` vs `x86-64-v3` and Apple T2 `t2bce` modules | Tested |
 | Btrfs & AI Subvolumes | `@`, `@home`, `@var`, `@ai_models` (`nodatacow`), `zstd:1`, LUKS2 | Included |
 | Dusk Branding | Canonical plain `b` mark, Dusk QSS stylesheet, 4-slide QML tour | Included |
 

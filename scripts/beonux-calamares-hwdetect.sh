@@ -26,7 +26,7 @@ detect_apple_t2() {
     [ -r "$DMI_VENDOR_FILE" ] && vendor="$(cat "$DMI_VENDOR_FILE" 2>/dev/null || true)"
     [ -r "$DMI_PRODUCT_FILE" ] && product="$(cat "$DMI_PRODUCT_FILE" 2>/dev/null || true)"
 
-    if [[ "$vendor" == *"Apple"* ]] && [[ "$product" =~ MacBookAir8|MacBookPro15|MacBookPro16|iMac20|Macmini8|MacPro7 ]]; then
+    if [[ "$vendor" == *"Apple"* ]] && [[ "$product" =~ ^(MacBookAir[89]|MacBookPro1[56]|iMac20|iMacPro1|Macmini8|MacPro7), ]]; then
         printf 'true'
     else
         printf 'false'
@@ -50,8 +50,10 @@ EOF
     if [ "$APPLE_T2" = "true" ]; then
         mkdir -p "${TARGET_ROOT}/etc/modules-load.d"
         cat > "${TARGET_ROOT}/etc/modules-load.d/beonux-apple-t2.conf" <<'EOF'
-# Apple Intel T2 hardware support (e.g. MacBook Air 2019)
-apple-bce
+# Apple Intel T2 hardware support (e.g. MacBook Air 2018 to 2020)
+t2bce_dma
+t2bce_core
+t2bce_vhci
 hid-apple
 EOF
     fi
