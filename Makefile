@@ -8,6 +8,7 @@ check:
 	@python3 scripts/check-diagrams.py
 	@python3 scripts/check-readme.py
 	@python3 scripts/check-name.py
+	@python3 scripts/check_names.py
 	@python3 scripts/check-calamares.py
 	@bash -n scripts/beonux-calamares-hwdetect.sh
 	@bash -n scripts/beonux-calamares-finalize.sh
