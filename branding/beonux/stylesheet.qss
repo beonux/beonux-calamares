@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: MIT
  * Beonux Dusk Qt stylesheet for Calamares
- * Matches the canonical Beonux Dusk surface (#0d0d18 / #161626) and indigo accent (#4349c8 / #9ca2ff).
+ * Matches the canonical Beonux Dusk surface (#0d0d18 / #161626) and indigo accent (#4349c8 / #acb2ff).
  */
 
 QWidget {
@@ -31,7 +31,7 @@ QPushButton {
 
 QPushButton:hover {
     background-color: #1e1f33;
-    border-color: #9ca2ff;
+    border-color: #acb2ff;
 }
 
 QPushButton:default, #view-button-next {
@@ -42,7 +42,7 @@ QPushButton:default, #view-button-next {
 
 QPushButton:default:hover, #view-button-next:hover {
     background-color: #5359dc;
-    border-color: #9ca2ff;
+    border-color: #acb2ff;
 }
 
 QPushButton:disabled {
@@ -60,7 +60,7 @@ QLineEdit, QComboBox, QSpinBox, QTreeView, QListView {
 }
 
 QLineEdit:focus, QComboBox:focus {
-    border-color: #9ca2ff;
+    border-color: #acb2ff;
 }
 
 QProgressBar {
@@ -72,7 +72,7 @@ QProgressBar {
 }
 
 QProgressBar::chunk {
-    background-color: #9ca2ff;
+    background-color: #acb2ff;
     border-radius: 3px;
 }
 
