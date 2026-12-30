@@ -108,8 +108,8 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
 | [beonux-plymouth](https://github.com/beonux/beonux-plymouth) | The picture while the computer starts. | Desktop |
 | [beonux-common](https://github.com/beonux/beonux-common) | The code that the Beonux apps share. In preparation. | Apps |
 | [beonux-preview](https://github.com/beonux/beonux-preview) | Pictures and PDF files. In preparation. | Apps |
-| [beonux-video](https://github.com/beonux/beonux-video) | Videos. In preparation. | Apps |
-| [beonux-music](https://github.com/beonux/beonux-music) | Music. In preparation. | Apps |
+| [beonux-video](https://github.com/beonux/beonux-video) | Video Player. In preparation. | Apps |
+| [beonux-music](https://github.com/beonux/beonux-music) | Audio Player. In preparation. | Apps |
 | [beonux-qr](https://github.com/beonux/beonux-qr) | QR codes, as a Rust library. | System |
 | [beonux-passkey](https://github.com/beonux/beonux-passkey) | Passkeys kept on the computer. In preparation. | System |
 | [beonux-decisions](https://github.com/beonux/beonux-decisions) | The rules for updates and for going back, with their proofs. | System |
@@ -126,7 +126,7 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
 | Area | Capability | Status |
 | :--- | :--- | :--- |
 | Single-Desktop Focus | Streamlined Niri + Beonux Shell flow without multi-DE clutter | Included |
-| CPU & Apple T2 Detection | Auto-selects `znver4` vs `x86-64-v3` and Apple T2 `apple-bce` modules | Tested |
+| CPU & Apple T2 Detection | Auto-selects `znver4` vs `x86-64-v3` and Apple T2 `t2bce` modules | Tested |
 | Btrfs & AI Subvolumes | `@`, `@home`, `@var`, `@ai_models` (`nodatacow`), `zstd:1`, LUKS2 | Included |
 | Dusk Branding | Canonical plain `b` mark, Dusk QSS stylesheet, 4-slide QML tour | Included |
 
